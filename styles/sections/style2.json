@@ -29,16 +29,29 @@
             },
             "link":{
                 "color": {
-                    "text": "var(--wp--preset--color--base-3)"
+                    "text": "var(--wp--preset--color--accent)"
                 },
                 ":hover":{
                     "color": {
-                        "text": "var(--wp--preset--color--accent-1)"
+                        "text": "var(--wp--preset--color--accent-2)"
                     }
+                    
                 },
                 "typography": {
                     "textDecoration": "none"
                   }
+            }
+        },
+        "blocks": {
+            "core/paragraph":{
+                "elements": {
+                  "link":{
+    
+                     "typography": {
+                         "textDecoration": "underline"
+                       }
+                    }
+                }
             }
         }
     }

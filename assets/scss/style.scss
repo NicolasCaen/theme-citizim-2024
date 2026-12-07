@@ -12,14 +12,68 @@ Text Domain: citizim-2024
 @import 'mixins';
 @import 'form';
 @import 'blocks';
-//@import 'shortcodes';
+@import 'slick';
+@import 'shortcodes';
 @import 'gsap';
 @import 'parts';
 @import 'program';
 @import 'bien';
+@import 'print';
+
+
 
 html {
     scroll-behavior: smooth;
+  
+}
+
+body{
+    overflow-x:hidden;
+    font-style: normal ;
+    font-variation-settings: 'slnt' 0; /* Désactive l'inclinaison */
+}
+.wp-site-blocks, main{
+    overflow-x: hidden;
+}
+.hidden{
+    display: none !important;
+}
+@include p(780){
+    .only-less-780{
+        display: none !important;
+    }
+}
+@include m(780){
+    .only-more-780{
+        display: none !important;
+    }
+}
+@include p(600){
+    .mobile-only{
+        display: none !important;
+    }
+}
+.txt-no-wrap{
+    white-space: nowrap;
+    text-wrap-mode: nowrap;
+    @include m(600){
+        text-wrap-mode: balance;
+    }
+}
+.group-on-slider{
+   @include p(782){
+     margin-top: -176px;
+   }
+}
+@include m(1200){
+ .desktop-only{
+    display: none !important;
+ }
+}
+.img-greyscale img{
+   
+    filter: grayscale(100%);
+
 }
 .nowrap{
     white-space: nowrap;
@@ -27,4 +81,136 @@ html {
 :where(.wp-site-blocks) > * {
     margin-block-start: 0 !important;
     margin-block-end: 0 !important;
+  }
+.with-bg-deco{
+    background: url("assets/images/bg-deco.svg");
+    background-repeat: no-repeat;
+    background-position-x: calc(50% + 540px );
+    @include m(1024){
+        background-position-x: calc(50% + 30vw );
+        background-size: 30vw;
+    }
+
+    background-position-y: bottom;
+}
+
+
+#cff h3, #cff h4, #cff h5, #cff h6, #cff p {
+    line-height: 1.25;
+}
+.cff-author,.cff-meta-wrap,.cff-link[href="http://citizim.com/"],.cff-link[href="https://citizim.com/"]{
+    display: none !important;
+}
+.cff-item{
+    box-shadow: var(--wp--preset--shadow--outlined-2);
+}
+a:has(.cff-more){
+    text-decoration: none !important;
+    display: block;
+    margin-top: 1rem;
+}
+#cff a,.cff-link-title a{
+    color: var(--wp--preset--color--accent) !important; 
+}
+.cff-more{
+color: var(--wp--preset--color--accent) ;
+border: 2px solid var(--wp--preset--color--accent);
+padding: .5em 1em;
+
+font-weight: bold;
+transition: all .5s;
+&:hover{
+    background: var(--wp--preset--color--accent);
+    color:white;
+
+}
+}
+
+#cff.cff-masonry .cff-load-more{
+width: fit-content;
+margin-right: auto;
+margin-left: auto;
+border-radius: 0;
+border-color: var(--wp--preset--color--accent);
+border-width: 2px;
+border-style: solid;
+font-size: var(--wp--preset--font-size--s);
+    font-weight: 600;
+    padding-top: .5rem;
+    padding-right: 1rem;
+    padding-bottom: .5rem;
+    padding-left: 1rem;
+    text-transform: none;
+    float: none;
+    background-color: white;
+    transition: all .5s;
+    &:hover{
+        background-color:  var(--wp--preset--color--accent);
+        color: white !important;
+    }
+}
+
+#cff.cff-masonry .cff-item.cff-box{
+    margin-left:1rem;
+    margin-right:1rem;
+
+    width: calc(100% / 3 - 2rem);
+
+}
+.img-greyscale img{
+   
+    filter: grayscale(100%);
+  
+  }
+  
+  h1 > em{
+    color: var(--wp--preset--color--accent ) !important;
+  font-style: normal ;
+  }
+  
+  .has-modal-open .wp-block-navigation__container.is-responsive>li>a
+   {
+      font-weight: 500;
+  }
+.minh-4ch{
+    min-height: 4ch;
+  }
+
+  .banner-slider .slick-arrow{
+    &.slick-prev, &.slick-next{
+        height: 50px;
+        width: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--wp--preset--color--contrast)  !important;
+        opacity:.6;
+        &:hover{
+            opacity: 1;
+        }
+        //transform:none;
+    }
+    &.slick-next{
+        right: 0;
+    }
+    &.slick-prev{
+        left: 0;
+    }
+
+  }
+
+  .label-availability__label,.card-one-program__item .label-availability,.card-program-v2__item .label-availability__label {
+    background :var(--wp--preset--color--accent);
+  }
+
+  @media (max-width: 1024px) {
+    h1.is-style-mark-animate {
+        font-size: 6vw !important;
+    }
+  }
+  @media (max-width: 500px) {
+    .small-padding-mobile{
+      padding-left: .5rem !important;
+      padding-right:.5rem !important;
+    }
   }

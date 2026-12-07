@@ -4,7 +4,7 @@
  * Slug: citizim-2024/template-single-terrain
  * Template Types: posts, single
  * Block Types: core/post-content
- * Post Types: up_program_land, wp_template
+ * Post Types:  wp_template
  * Viewport width: 1400
  */
 

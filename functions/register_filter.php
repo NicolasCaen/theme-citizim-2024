@@ -1,4 +1,3 @@
-
 <?php 
 function formater_prix_euro_filter($nombre,$prefix="") {
         // Formate le nombre avec un espace comme séparateur de milliers et sans décimales

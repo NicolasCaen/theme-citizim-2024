@@ -1,4 +1,5 @@
 @import "styles/blocks/core-group-grid-2-1";
+@import "styles/blocks/core-group-grid-4-2-1";
 @import "styles/blocks/core-button-with-arrow";
 
 
@@ -14,7 +15,7 @@
 
 .media-simple-grid{
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
     grid-gap: 2rem;
     margin: 2rem 0;
 }
@@ -49,6 +50,14 @@ blockquote.is-style-box{
 .card-equipe-v2{
     position: relative;
     cursor:pointer;
+    img{
+        transition:all 1s;
+    }
+    &:hover{
+        img{
+            box-shadow: var(--wp--preset--shadow--crisp);
+        }
+    }
     .toggleElementJs{
       
         opacity: .1;
@@ -94,3 +103,33 @@ blockquote.is-style-box{
     }
 }
 // .taxonomy-up_program_taxonomy_availability
+
+.mark-change{
+    p{
+        @include m(1024){
+         font-size: 6vw !important;
+        }
+    }
+}
+.is-style-section-style2{
+    .yoast-breadcrumbs a{
+        color:white;
+    }
+}
+
+.yoast-breadcrumbs{
+    a{
+        color:black;
+        &:hover{
+            text-decoration: underline;
+        }
+    }
+}
+
+.widget-form{
+    border-radius: .25rem;
+}
+
+.card-with-button--390{
+    max-width: 390px;
+}

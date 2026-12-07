@@ -7,7 +7,7 @@
  *
  */
 
- // ATTENTION : Pour que les shortcode s'zxécute le model doit etre en BDD c'est a dire qu'il faut fiare une petite modif et l'enregister
+ // ATTENTION : Pour que les shortcode s'zxécute le model doit etre en BDD c'est a dire qu'il faut faire une petite modif et l'enregister
  // SI ON FAIT UNE MODIF - IL FAUT ALLER DANS LE MODEL ET ENREGISTRER LE MODEL EN BACKOFFICE
 ?>
 

@@ -12,7 +12,7 @@ a.is-style-with-arrow {
         gap: 0.5em;
 
         .is-style-section-style2 & {
-            color: white !important;
+            color: var(--wp--preset--color--accent) !important;
         }
     }
 
@@ -25,4 +25,22 @@ a.is-style-with-arrow {
         width: 1.5em;
         height: 1.5em;
     }
+}
+
+.citizim-card{
+    .wp-block-button.is-style-with-arrow .wp-block-button__link,
+span.is-style-with-arrow,
+a.is-style-with-arrow {
+
+
+    &:hover {
+
+
+        .is-style-section-style2 & {
+            color:black !important ;
+        }
+    }
+
+
+}
 }

@@ -1,0 +1,375 @@
+<p></p>
+<p>Ce document explique de façon synthétique la structure et l'organisation du thème WordPress Citizim 2024.</p>
+<p></p>
+<p></p>
+<p>Le thème est conçu selon une architecture modulaire basée sur les blocs Gutenberg et les modèles de Full Site Editing (FSE). Voici les principaux dossiers et leur rôle :</p>
+<p></p>
+<p></p>
+<ul>
+  <li>**`templates/`** : Contient les modèles de page HTML pour différents types de contenu (page, archive, single, etc.)</li>
+  <li>**`parts/`** : Contient les parties réutilisables des templates (header, footer, etc.)</li>
+  <li>**`patterns/`** : Contient les modèles de blocs personnalisés pour Gutenberg</li>
+  <li>**`functions/`** : Contient les fonctions PHP organisées par fonctionnalité</li>
+  <li>**`assets/`** : Contient les ressources statiques (JS, CSS, images, polices)</li>
+  <li>**`styles/`** : Contient les fichiers de style pour le thème</li>
+  <li>**`cpt/`** : Contient les définitions des types de contenu personnalisés</li>
+</ul>
+<p></p>
+<p></p>
+<p></p>
+<p>Le thème utilise le système de templates FSE (Full Site Editing) de WordPress :</p>
+<ul>
+  <li>Les fichiers dans `templates/` définissent la structure des différentes pages</li>
+  <li>Les fichiers dans `parts/` sont des composants réutilisables intégrés dans les templates</li>
+</ul>
+<p></p>
+<p></p>
+<p>Le dossier `patterns/` contient des modèles de blocs prédéfinis pour :</p>
+<ul>
+  <li>Sections de page (bannières, cartes, grilles, etc.)</li>
+  <li>Composants d'interface (en-têtes, pieds de page, etc.)</li>
+  <li>Mises en page spécifiques (timeline, équipe, programmes, etc.)</li>
+</ul>
+<p></p>
+<p>Ces patterns peuvent être insérés facilement dans l'éditeur Gutenberg.</p>
+<p></p>
+<p></p>
+<ul>
+  <li>**`assets/scss/`** : Fichiers SCSS pour les styles</li>
+  <li>**`assets/js/`** : Scripts JavaScript, notamment les animations GSAP</li>
+  <li>**`assets/fonts/`** : Polices personnalisées</li>
+  <li>**`assets/images/`** : Images utilisées dans le thème</li>
+</ul>
+<p></p>
+<p></p>
+<p>Le fichier `functions.php` charge les différentes fonctionnalités du thème :</p>
+<ul>
+  <li>Enregistrement des patterns</li>
+  <li>Chargement des styles et scripts</li>
+  <li>Intégration GSAP pour les animations</li>
+  <li>Autres fonctionnalités personnalisées</li>
+</ul>
+<p></p>
+<p>Les fonctions sont organisées dans le dossier `functions/` par catégorie.</p>
+<p></p>
+<p></p>
+<p></p>
+<p>Le dossier `acf-blocks/` est prévu pour les blocs personnalisés créés avec Advanced Custom Fields.</p>
+<p></p>
+<p></p>
+<p>Le thème utilise :</p>
+<ul>
+  <li>`style.css` pour les styles principaux</li>
+  <li>`editor.css` pour personnaliser l'interface de l'éditeur Gutenberg</li>
+  <li>`theme.json` pour configurer les paramètres globaux du thème</li>
+</ul>
+<p></p>
+<p></p>
+<p>Le fichier `theme.json` est au cœur de la personnalisation du thème et définit les paramètres globaux suivants :</p>
+<p></p>
+<p></p>
+<p>1. **Couleurs** : Définition de la palette de couleurs du thème</p>
+<ul>
+  <li>Base (fond clair) : `#FAF8F2`, `#F7F7F8`, `#FFFFFF`</li>
+  <li>Contraste (texte foncé) : `#313135`, `#312319`, `#27272A`</li>
+  <li>Accent (couleurs d'accentuation) : `#C6AA76`, `#B89257`</li>
+</ul>
+<p></p>
+<p>2. **Typographie** : Configuration des polices et tailles de texte</p>
+<ul>
+  <li>Polices personnalisées (TT Hoves Pro Trial)</li>
+  <li>Échelle de tailles de texte (xxs à 6xl)</li>
+  <li>Paramètres de fluidité pour l'adaptation aux différents écrans</li>
+</ul>
+<p></p>
+<p>3. **Espacement** : Définition des espacements standards</p>
+<ul>
+  <li>Marges et paddings prédéfinis</li>
+  <li>Système de grille responsive</li>
+</ul>
+<p></p>
+<p>4. **Mise en page** : Configuration des largeurs de contenu</p>
+<ul>
+  <li>Taille standard : `960px`</li>
+  <li>Taille large : `1200px`</li>
+</ul>
+<p></p>
+<p>5. **Ombres** : Styles d'ombres prédéfinis</p>
+<ul>
+  <li>Crisp : `6px 6px 0px 0px var(--wp--preset--color--accent)`</li>
+  <li>Outlined : `0px 4px 40px 0px rgba(0, 0, 0, 0.20)`</li>
+</ul>
+<p></p>
+<p></p>
+<p>Les plugins Must-Use (mu-plugins) sont des plugins WordPress qui sont automatiquement activés et ne peuvent pas être désactivés par les utilisateurs. Ils sont chargés avant les plugins standards et sont idéaux pour les fonctionnalités essentielles du site.</p>
+<p></p>
+<p></p>
+<p>Le dossier `citizim_shortcode` dans `mu-plugins` contient un ensemble de shortcodes personnalisés développés spécifiquement pour le site Citizim. Ces shortcodes permettent d'afficher des informations dynamiques liées aux programmes immobiliers et aux terrains.</p>
+<p></p>
+<p></p>
+<ul>
+  <li>**`index.php`** : Fichier principal qui enregistre les styles, scripts et inclut les autres fichiers du plugin</li>
+  <li>**`assets/`** : Contient les ressources JS et CSS utilisées par les shortcodes</li>
+  <li>**`functions/`** : Fonctions utilitaires organisées par domaine (global, program, terrain)</li>
+  <li>**`views/`** : Templates HTML pour l'affichage des différents types de cartes</li>
+  <li>**`styles.css`** : Styles CSS spécifiques aux shortcodes</li>
+</ul>
+<p></p>
+<p></p>
+<p>1. **`[prix_minimum_lots]`** (shortcode-program-min-price.php)</p>
+<ul>
+  <li>Affiche le prix minimum des lots disponibles pour un programme</li>
+  <li>Paramètres :</li>
+  <li>`term` : Slug du terme de taxonomie (optionnel, utilise le slug du post courant si non spécifié)</li>
+  <li>`format` : Formater le prix avec des espaces (true/false)</li>
+  <li>`prefix` : Texte avant le prix (défaut: "À partir de ")</li>
+  <li>`suffix` : Texte après le prix (défaut: " €")</li>
+  <li>Exemple : `[prix_minimum_lots term="residence-les-jardins" format="true" prefix="À partir de " suffix=" €"]`</li>
+</ul>
+<p></p>
+<p>2. **`[program_properties]`** (shortcode-program-table.php)</p>
+<ul>
+  <li>Affiche un tableau des propriétés/lots disponibles pour un programme spécifique</li>
+  <li>Paramètres :</li>
+  <li>`term` : Slug du terme de taxonomie (utilise le slug du post courant si non spécifié)</li>
+  <li>Exemple : `[program_properties term="residence-les-jardins"]`</li>
+</ul>
+<p></p>
+<p>3. **`[query_cards]`** (shortcode-query-cards.php)</p>
+<ul>
+  <li>Affiche des cartes pour différents types de contenu (terrains, programmes, etc.)</li>
+  <li>Paramètres principaux :</li>
+  <li>`post_type` : Type de post à afficher (défaut: "up_program_land")</li>
+  <li>`posts_per_page` : Nombre d'éléments à afficher (défaut: 17)</li>
+  <li>`orderby` : Critère de tri (défaut: "date")</li>
+  <li>`order` : Ordre de tri (défaut: "DESC")</li>
+  <li>`taxonomy` et `term` : Filtrer par taxonomie</li>
+  <li>`view` : Template à utiliser pour l'affichage (défaut: "terrain")</li>
+  <li>`theme` : Thème visuel à appliquer</li>
+  <li>Exemple : `[query_cards post_type="up_program_program" posts_per_page="6" view="program"]`</li>
+</ul>
+<p></p>
+<p></p>
+<p>Le dossier `views/` contient différents templates pour l'affichage des cartes :</p>
+<ul>
+  <li>**`terrain.php`** : Affichage des terrains avec ville, nom, prix et statut</li>
+  <li>**`program.php`** : Affichage des programmes immobiliers</li>
+  <li>**`one-program.php`** : Affichage d'un programme spécifique</li>
+  <li>**`post.php`** : Affichage générique pour les posts standards</li>
+</ul>
+<p></p>
+<p></p>
+<p>Ces shortcodes peuvent être utilisés dans :</p>
+<ul>
+  <li>Les modèles de page du thème</li>
+  <li>Les blocs Gutenberg "Shortcode" ou "HTML personnalisé"</li>
+  <li>Les widgets de la sidebar</li>
+  <li>Directement dans le contenu des pages ou articles</li>
+</ul>
+<p></p>
+<p>L'utilisation de ces shortcodes permet d'afficher des informations dynamiques sans avoir à modifier le code du thème, ce qui facilite la maintenance et les mises à jour.</p>
+<p></p>
+<p></p>
+<p>Le fichier définit également les styles par défaut pour :</p>
+<ul>
+  <li>Les éléments HTML (headings, paragraphes, liens)</li>
+  <li>Les blocs Gutenberg (boutons, colonnes, groupes)</li>
+  <li>Les éléments d'interface (formulaires, navigation)</li>
+</ul>
+<p></p>
+<p></p>
+<p>Le dossier `styles/` contient des fichiers JSON qui étendent la configuration du thème pour des éléments spécifiques :</p>
+<p></p>
+<p></p>
+<p>Contient des variantes de style pour les blocs Gutenberg standard :</p>
+<p></p>
+<ul>
+  <li>**`core-button-with-arrow.json`** : Style de bouton avec flèche</li>
+</ul>
+<p>```json</p>
+<p>{</p>
+<p>"slug": "with-arrow",</p>
+<p>"blockTypes": ["core/button"],</p>
+<p>"styles": {</p>
+<p>"color": {</p>
+<p>"text": "var(--wp--preset--color--accent)"</p>
+<p>},</p>
+<p>"border": {</p>
+<p>"color": "transparent!important"</p>
+<p>}</p>
+<p>}</p>
+<p>}</p>
+<p>```</p>
+<p></p>
+<ul>
+  <li>**`core-column-dashed.json`** : Style de colonne avec bordure en pointillés</li>
+  <li>**`core-group-grid-2-1.json`** : Configuration de grille spécifique pour les groupes</li>
+  <li>**`core-post-terms.json`** : Style pour l'affichage des termes de taxonomie</li>
+</ul>
+<p></p>
+<p></p>
+<p>Définit des styles prédéfinis pour les sections de page :</p>
+<p></p>
+<ul>
+  <li>**`style1.json` à `style5.json`** : Variantes de mise en page pour les sections</li>
+  <li>Couleurs de fond et de texte</li>
+  <li>Espacements et marges</li>
+  <li>Comportements au survol</li>
+  <li>Styles d'éléments imbriqués</li>
+</ul>
+<p></p>
+<ul>
+  <li>**`card.json`** : Style spécifique pour les cartes d'information</li>
+</ul>
+<p></p>
+<p></p>
+<p>Contient les définitions des polices utilisées dans le thème :</p>
+<p></p>
+<ul>
+  <li>**`tt-hoves.json`** et **`tt-hoves-pro.json`** : Configuration des polices TT Hoves</li>
+</ul>
+<p>```json</p>
+<p>{</p>
+<p>"settings": {</p>
+<p>"typography": {</p>
+<p>"fontFamilies": [</p>
+<p>{</p>
+<p>"fontFamily": "tt-hoves-pro-trial, sans-serif",</p>
+<p>"name": "Tt-hoves-pro-trial",</p>
+<p>"slug": "first"</p>
+<p>}</p>
+<p>]</p>
+<p>}</p>
+<p>}</p>
+<p>}</p>
+<p>```</p>
+<p></p>
+<ul>
+  <li>**`all.json`** : Compilation de toutes les configurations typographiques</li>
+</ul>
+<p></p>
+<p></p>
+<p>Le thème utilise une architecture modulaire où les différents composants interagissent entre eux de manière hiérarchique. Voici comment ces éléments sont liés :</p>
+<p></p>
+<p></p>
+<p>1. **Templates → Parts → Patterns**</p>
+<ul>
+  <li>Les `templates/` définissent la structure globale de la page</li>
+  <li>Les `parts/` sont inclus dans les templates pour des sections réutilisables</li>
+  <li>Les `patterns/` peuvent être utilisés dans les parts ou directement dans les templates</li>
+</ul>
+<p></p>
+<p></p>
+<p>L'utilisation de liens vers les patterns dans les parts (plutôt que d'inclure directement le code HTML/CSS) présente plusieurs avantages majeurs :</p>
+<p></p>
+<p>1. **Réutilisabilité maximale** : Un pattern peut être référencé dans plusieurs parts différentes sans duplication de code</p>
+<p></p>
+<p>2. **Maintenance simplifiée** : Modifier un pattern met automatiquement à jour toutes les parts qui l'utilisent</p>
+<p></p>
+<p>3. **Séparation des responsabilités** :</p>
+<ul>
+  <li>Les parts définissent l'emplacement et la structure</li>
+  <li>Les patterns définissent l'apparence et le contenu</li>
+</ul>
+<p></p>
+<p>4. **Flexibilité de l'éditeur** : Les patterns liés peuvent être modifiés directement dans l'éditeur Gutenberg</p>
+<p></p>
+<p>5. **Performance** : Le système de cache de WordPress optimise le chargement des patterns réutilisés</p>
+<p></p>
+<p>6. **Cohérence visuelle** : Garantit une apparence uniforme des éléments répétés sur tout le site</p>
+<p></p>
+<p></p>
+<p>Un fichier part comme `parts/card-search.html` contient simplement une référence au pattern :</p>
+<p></p>
+<p>```html</p>
+<p><!-- wp:pattern {"slug":"citizim-2024/card-search"} /--></p>
+<p>```</p>
+<p></p>
+<p>Alors que le pattern correspondant (`patterns/card-search.php`) contient la définition complète du composant :</p>
+<p></p>
+<p>```php</p>
+<p><?php</p>
+<p>/**</p>
+<ul>
+  <li>Title: Card Search</li>
+  <li>Slug: citizim-2024/card-search</li>
+  <li>Categories: group, container, card</li>
+  <li>Description: Card Search</li>
+  <li></li>
+</ul>
+<p>?></p>
+<p><!-- wp:group {"className":"is-style-default","style":{...}} --></p>
+<p><div class="wp-block-group is-style-default" style="..."></p>
+<p><!-- wp:post-title {"isLink":true,"fontSize":"h-four"} /--></p>
+<p><!-- wp:post-excerpt /--></p>
+<p></div></p>
+<p><!-- /wp:group --></p>
+<p>```</p>
+<p></p>
+<p>Cette approche permet de centraliser la définition du composant tout en maintenant la flexibilité de son utilisation.</p>
+<p></p>
+<p></p>
+<p></p>
+<p>```</p>
+<p>templates/page.html</p>
+<p>↓ inclut</p>
+<p>parts/header.html</p>
+<p>↓ inclut</p>
+<p>parts/header-top.html</p>
+<p>parts/header-menu.html</p>
+<p>↓ inclut</p>
+<p>patterns/content-page.php</p>
+<p>↓ inclut</p>
+<p>parts/footer.html</p>
+<p>```</p>
+<p></p>
+<p></p>
+<p>Les fichiers préfixés par `template-` dans le dossier `patterns/` (comme `template-single-program.php`) sont des modèles complets pour des types de contenu spécifiques. Ils sont utilisés pour :</p>
+<p></p>
+<ul>
+  <li>Définir la structure de pages spécifiques (programmes, terrains, etc.)</li>
+  <li>Être référencés dans les templates correspondants</li>
+  <li>Fournir une mise en page cohérente pour des types de contenu particuliers</li>
+</ul>
+<p></p>
+<p>Par exemple, `template-single-program.php` définit la structure complète d'une page de programme individuel, incluant :</p>
+<ul>
+  <li>L'en-tête avec le titre et les métadonnées</li>
+  <li>La disposition des colonnes</li>
+  <li>Les sections de contenu spécifiques aux programmes</li>
+</ul>
+<p></p>
+<p></p>
+<p>Les fichiers `card-*.php` dans le dossier `patterns/` sont des composants réutilisables pour afficher des informations spécifiques :</p>
+<p></p>
+<ul>
+  <li>`card-equipe.php` : Affiche un membre de l'équipe avec photo, nom et poste</li>
+  <li>`card-focus.php` : Met en avant une information importante</li>
+  <li>`card-search.php` : Format d'affichage des résultats de recherche</li>
+</ul>
+<p></p>
+<p>Ces composants peuvent être utilisés dans différentes sections du site, ce qui assure une cohérence visuelle.</p>
+<p></p>
+<p></p>
+<p>1. **WordPress → Templates → Parts → Patterns**</p>
+<ul>
+  <li>WordPress charge le template approprié selon le contexte (page, archive, single, etc.)</li>
+  <li>Le template inclut les parts nécessaires</li>
+  <li>Les parts ou le template peuvent inclure des patterns</li>
+  <li>Les patterns peuvent être personnalisés via l'éditeur Gutenberg</li>
+</ul>
+<p></p>
+<p></p>
+<p>Pour étendre ou modifier le thème :</p>
+<p>1. Respectez l'architecture existante</p>
+<p>2. Utilisez les patterns pour créer de nouveaux composants</p>
+<p>3. Ajoutez les fonctions dans le dossier approprié</p>
+<p>4. Suivez les conventions de nommage existantes</p>
+<p></p>
+<ul>
+  <li>-</li>
+</ul>
+<p></p>
+<ul>
+  <li>ocumentation créée le 17 mars 2025*</li>
+</ul>

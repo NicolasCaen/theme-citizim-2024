@@ -27,6 +27,9 @@
             "contentSize": "960px",
             "wideSize": "1200px"
         },
+        "custom":{
+             "mobileBreakpoint": "960px"
+        },
         "color": {
             "palette": [
                 {
@@ -174,7 +177,7 @@
                     "fontFace": [
                         {
                             "fontFamily": "tt-hoves-pro-trial",
-                               "fontStyle": "auto",
+                               "fontStyle": "normal",
                                "fontStretch": "expanded",
                             "fontWeight": "100 900",
                             "fontDisplay": "swap",
@@ -191,7 +194,7 @@
                     "fontFace": [
                         {
                             "fontFamily": "tt-hoves-pro-trial",
-                            "fontStyle": "auto",
+                            "fontStyle": "normal",
                             "fontStretch": "expanded",
                             "fontWeight": "100 900",
                             "fontDisplay": "swap",
@@ -339,6 +342,13 @@
                 "margin": {
                     "bottom": "var:preset|spacing|1"
                     }
+                }
+            },
+            "core/list":{
+                "spacing": {
+                    "padding": {
+                        "left": "1.2rem"
+                        }
                 }
             },
             "core/button": {

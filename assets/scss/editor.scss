@@ -31,3 +31,10 @@ textarea{
   line-height: 1.5;
   transition: border-color 0.3s ease;
 }
+
+.post-type-up_program_program .block-editor-writing-flow ,
+.post-type-up_program_land .block-editor-writing-flow,
+.post-type-up_program_program .editor-start-page-options__modal,
+.post-type-up_program_land .editor-start-page-options__modal{
+  display:none;
+}

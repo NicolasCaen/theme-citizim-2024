@@ -1,0 +1,39 @@
+.slick-next:before{
+    content:"";
+    background-image: url("assets/images/arrow-b.svg");
+    height: 30px;
+    display: inline-block;
+    width: 30px;
+    background-position: center center;
+    background-size: contain;
+    background-repeat: no-repeat;
+
+}
+.slick-prev:before{
+    content:"";
+    background-image: url("assets/images/arrow-b.svg");
+    height: 30px;
+    display: inline-block;
+    width: 30px;
+    background-position: center center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transform: rotate(180deg);
+}
+
+@include m(500){
+ .slick-on-mobile{
+ 
+   .card-with-button__item,.citizim-card{
+     
+     width: min(76vw, 760px);
+     margin-left: 1.5rem;
+     margin-bottom: 1rem;
+   }
+   .slick-list{
+     margin-right: -1rem;
+     margin-left: -2rem;
+     padding-left :2rem;
+   }
+ }
+}

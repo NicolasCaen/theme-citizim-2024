@@ -4,7 +4,7 @@
  * Slug: citizim-2024/template-page-qui-sommes-nous-v2
  * Template Types: posts, single
  * Block Types: core/post-content
- * Post Types: up_program_land, wp_template,page
+ * Post Types:  wp_template,page
  * Viewport width: 1400
  */
 ?>

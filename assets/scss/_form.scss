@@ -4,6 +4,10 @@
 //     color: black;
 //   }
 // }
+::placeholder{
+  color: var(--wp--preset--color--accent);
+  text-transform: capitalize;
+}
 .contact-form-grid {
 
     display: grid;
@@ -55,17 +59,18 @@
   .contact-form-grid textarea,
   .contact-form-grid select
   {
+    font-family: inherit;
   border-color: transparent;
   background-color: var(--wp--preset--color--base-2);
   width: 100% !important; /* Largeur maximale */
   box-sizing: border-box; /* Inclut les bordures et les paddings dans la largeur */
   padding: .5rem 1rem; /* Espacement interne (optionnel) */
   border-radius: .25rem;
-  font-size: .75rem;
+  font-size: 1rem;
   margin-top: 0.5rem;
-  .is-style-section-style1 &{
-    background-color: var(--wp--preset--color--base-3) !important;
-  }
+  //.is-style-section-style1 &{
+  //  background-color: var(--wp--preset--color--base-3) !important;
+  //}
 }
 
 .contact-form-grid .wpcf7-list-item{
@@ -81,12 +86,16 @@
  input[type="submit"].wpcf7-submit{
   margin-top: 3rem !important;
   padding: 0.563rem 1rem !important;
-  background: var(--wp--preset--color--accent) !important;
-  border-radius: 2rem !important;
-  color:var(--wp--preset--color--black, black) !important;
-  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 0rem;
+  color:var(--wp--preset--color--accent, black) !important;
+  border: 2px solid transparent;
+  border-color: currentColor !important;
   font-size: .8rem;
   text-transform: uppercase;
+  font-weight: 600;
+  transition : all .3s;
+
   &:hover{
     background-color:var(--wp--preset--color--black, black) !important;
     color:white !important;
@@ -154,3 +163,9 @@ padding: .5rem 1rem; /* Espacement interne (optionnel) */
 border-radius: .25rem;
 
 }
+
+.wp-block-group:has(>.wpcf7){
+  @include m(600){
+    padding: 1.5rem !important;
+  }
+} 

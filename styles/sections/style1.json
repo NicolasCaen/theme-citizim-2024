@@ -20,6 +20,16 @@
                     "background": "transparent",
                     "text": "var(--wp--preset--color--accent)"
                 }
+            },
+            "core/paragraph":{
+                "elements": {
+                  "link":{
+    
+                     "typography": {
+                         "textDecoration": "underline"
+                       }
+                    }
+                }
             }
         },
         "elements": {
