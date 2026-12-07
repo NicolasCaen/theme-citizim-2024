@@ -1,0 +1,138 @@
+// Différences de citizim-2024-prod par rapport à citizim-2024
+// (extraites de assets/scss/style.scss et assets/scss/_blocks.scss de -prod).
+// Non importé par défaut : ajouter  @import 'prod-diff';  dans style.scss pour l'activer.
+
+// ---------------------------------------------------------------------------
+// 1. Classes utilitaires (style.scss de -prod)
+// ---------------------------------------------------------------------------
+.forced-centered{
+    justify-content: center;
+}
+
+@media (max-width: 600px) {
+    .font-adapt-mobile.has-h-two-font-size{
+        font-size: 6vw !important;
+    }
+    .wp-block-columns.column-adapt-mobile{
+        margin-top: 0 !important;
+        justify-content: center !important;
+        padding: 1.5rem !important;
+    }
+    .small-gap-mobile{
+        gap: .5rem !important;
+        justify-content: center !important;
+    }
+    .centered-mobile{
+        display: flex;
+        display: contents !important;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 2. Grille « terrains à venir » (_blocks.scss de -prod)
+// ---------------------------------------------------------------------------
+.terrains-upcoming-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 335px));
+    justify-content:center;
+    align-items:start;
+    column-gap:2.5rem;
+    row-gap:4rem;
+    width:100%;
+    max-width:none;
+    margin-inline:auto;
+    margin-block-start:0 !important;
+    padding-top:2.5rem;
+
+    > .terrain-upcoming-card{
+        align-self:start;
+        box-sizing:border-box;
+        width:100%;
+        margin-block-start:0 !important;
+    }
+
+    > .terrain-upcoming-card:last-child:nth-child(3n + 1){
+        grid-column:2;
+    }
+}
+
+.terrain-upcoming-card{
+    position:relative;
+    min-height:170px;
+    padding:3.5rem 1.5rem 1.75rem;
+    background:var(--wp--preset--color--base-2);
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+
+    &:hover,
+    &:focus-within{
+        transform:translateY(-2px);
+        box-shadow:var(--wp--preset--shadow--outlined-2);
+    }
+
+    &__city{
+        position:absolute;
+        z-index:2;
+        top:0;
+        left:50%;
+        min-width:min(240px, 75%);
+        margin:0;
+        padding:.75rem 1rem;
+        transform:translate(-50%, -50%);
+        border:2px solid var(--wp--preset--color--accent);
+        border-radius:5px;
+        outline:3px solid white;
+        background:white;
+        color:var(--wp--preset--color--contrast-2);
+        text-transform:uppercase;
+        white-space:nowrap;
+        box-shadow:0 0 6px rgb(0 0 0 / 20%);
+    }
+
+    &__tranche{
+        margin:0 0 .5rem;
+        font-weight:600;
+    }
+
+    &__status{
+        margin:0;
+    }
+
+    &__link{
+        position:absolute;
+        z-index:3;
+        inset:0;
+        margin:0;
+
+        .wp-block-button__link{
+            display:block;
+            width:100%;
+            height:100%;
+            padding:0;
+            border:0;
+            border-radius:0;
+            outline-offset:-4px;
+            background:transparent !important;
+            color:transparent !important;
+            font-size:0;
+            box-shadow:none;
+        }
+    }
+}
+
+@include m(800){
+    .terrains-upcoming-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+
+        > .terrain-upcoming-card:last-child:nth-child(3n + 1){
+            grid-column:auto;
+        }
+    }
+}
+
+@include m(560){
+    .terrains-upcoming-grid{
+        grid-template-columns:1fr;
+        gap:2.75rem;
+    }
+}
